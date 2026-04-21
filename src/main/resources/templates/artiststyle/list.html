@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Artist Styles</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Artist Styles</h1>
+
+<p><a href="/">Home</a></p>
+
+<table border="1">
+  <tr>
+    <th>Artist ID</th>
+    <th>Style name</th>
+    <th>Action</th>
+  </tr>
+  <tr th:each="artistStyle : ${artistStyles}">
+    <td th:text="${artistStyle.artistID}"></td>
+    <td th:text="${artistStyle.styleName}"></td>
+    <td>
+      <form action="/artist-style/delete" method="post">
+        <input type="hidden" name="artistID" th:value="${artistStyle.artistID}">
+        <input type="hidden" name="styleName" th:value="${artistStyle.styleName}">
+        <button type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+</table>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Art Galleries</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Art Galleries DB Application</h1>
+    <p>Manage artists, exhibitions, and artistic styles.</p>
+
+    <ul>
+        <li><a href="/artist">Artists</a></li>
+        <li><a href="/artist/create">Add Artist</a></li>
+        <li><a href="/exhibition">Exhibitions</a></li>
+        <li><a href="/artist-style">Artist Styles</a></li>
+    </ul>
+
+    <h2>Reports</h2>
+    <div class="nav-links">
+        <a href="/reports/artists" class="btn">Artist Directory</a>
+        <a href="/reports/exhibitions" class="btn">Exhibition Schedule</a>
+        <a href="/reports/artist-styles" class="btn">Artist Styles Report</a>
+        <a href="/reports/curator-summary" class="btn">Curator Summary</a>
+    </div>
+</div>
+</body>
+</html>

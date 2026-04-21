@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Exhibition</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Add Exhibition</h1>
+
+    <form action="/exhibition/create" method="post" th:object="${exhibition}">
+        <p>
+            <label>ID:</label>
+            <input type="number" th:field="*{exhibitionID}" required>
+        </p>
+        <p>
+            <label>Title:</label>
+            <input type="text" th:field="*{exhibitionTitle}" required>
+        </p>
+        <p>
+            <label>Start date:</label>
+            <input type="date" th:field="*{startDate}" required>
+        </p>
+        <p>
+            <label>End date:</label>
+            <input type="date" th:field="*{endDate}" required>
+        </p>
+        <p>
+            <label>Duration days:</label>
+            <input type="number" th:field="*{durationDays}" required>
+        </p>
+        <p>
+            <label>Curator ID:</label>
+            <input type="number" th:field="*{curatorID}" required>
+        </p>
+        <p>
+            <label>Theme:</label>
+            <input type="text" th:field="*{exhibitionTheme}">
+        </p>
+        <p>
+            <label>Total assigned artworks:</label>
+            <input type="number" th:field="*{totalAssignedArtworks}">
+        </p>
+
+        <button type="submit">Add Exhibition</button>
+    </form>
+
+    <p><a href="/exhibition">Back to exhibitions</a></p>
+</div>
+</body>
+</html>

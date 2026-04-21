@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Curator Summary</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Curator Summary</h1>
+    <p><a href="/" class="btn">Home</a></p>
+
+    <table>
+        <tr>
+            <th>Curator ID</th>
+            <th>Number of exhibitions</th>
+            <th>Total assigned artworks</th>
+        </tr>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.curatorID}"></td>
+            <td th:text="${row.exhibitionCount}"></td>
+            <td th:text="${row.totalArtworks}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

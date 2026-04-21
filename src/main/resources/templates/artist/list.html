@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Artists</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Artists</h1>
+
+    <div class="nav-links">
+        <a href="/artist/create" class="btn">Add new artist</a>
+        <a href="/" class="btn">Home</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Biography</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="artist : ${artists}">
+            <td th:text="${artist.artistID}"></td>
+            <td th:text="${artist.artistFirstName}"></td>
+            <td th:text="${artist.artistLastName}"></td>
+            <td th:text="${artist.artistEmail}"></td>
+            <td th:text="${artist.biographyNote}"></td>
+
+            <td>
+                <div class="actions">
+
+                    <a th:href="@{/artist/edit(id=${artist.artistID})}" class="btn">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/artist/delete}" method="post">
+                        <input type="hidden"
+                               name="artistID"
+                               th:value="${artist.artistID}">
+                        <button type="submit">Delete</button>
+                    </form>
+
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

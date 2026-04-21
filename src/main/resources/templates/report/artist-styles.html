@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Artist Styles Report</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Artist Styles Report</h1>
+    <p><a href="/" class="btn">Home</a></p>
+
+    <table>
+        <tr>
+            <th>Artist ID</th>
+            <th>Style</th>
+        </tr>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.artistID}"></td>
+            <td th:text="${row.styleName}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Artist Directory</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Artist Directory</h1>
+    <p><a href="/" class="btn">Home</a></p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Biography</th>
+        </tr>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.artistID}"></td>
+            <td th:text="${row.artistFirstName}"></td>
+            <td th:text="${row.artistLastName}"></td>
+            <td th:text="${row.artistEmail}"></td>
+            <td th:text="${row.biographyNote}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

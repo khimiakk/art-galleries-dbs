@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Exhibition Schedule</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Exhibition Schedule</h1>
+    <p><a href="/" class="btn">Home</a></p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Duration</th>
+            <th>Curator ID</th>
+            <th>Theme</th>
+            <th>Total artworks</th>
+        </tr>
+        <tr th:each="row : ${rows}">
+            <td th:text="${row.exhibitionID}"></td>
+            <td th:text="${row.exhibitionTitle}"></td>
+            <td th:text="${row.startDate}"></td>
+            <td th:text="${row.endDate}"></td>
+            <td th:text="${row.durationDays}"></td>
+            <td th:text="${row.curatorID}"></td>
+            <td th:text="${row.exhibitionTheme}"></td>
+            <td th:text="${row.totalAssignedArtworks}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

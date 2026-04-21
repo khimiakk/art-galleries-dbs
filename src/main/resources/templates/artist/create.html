@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Artist</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Create Artist</h1>
+
+<form action="/artist/create" method="post" th:object="${artist}">
+    <p>
+        <label>Artist ID:</label>
+        <input type="number" th:field="*{artistID}" required>
+    </p>
+    <p>
+        <label>First name:</label>
+        <input type="text" th:field="*{artistFirstName}" required>
+    </p>
+    <p>
+        <label>Last name:</label>
+        <input type="text" th:field="*{artistLastName}" required>
+    </p>
+    <p>
+        <label>Email:</label>
+        <input type="email" th:field="*{artistEmail}">
+    </p>
+    <p>
+        <label>Biography note:</label>
+        <input type="text" th:field="*{biographyNote}">
+    </p>
+    <button type="submit">Save</button>
+</form>
+
+<p><a href="/artist">Back to artists</a></p>
+</div>
+</body>
+</html>

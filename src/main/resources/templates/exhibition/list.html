@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Exhibitions</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Exhibitions</h1>
+
+    <div class="nav-links">
+        <a href="/exhibition/create" class="btn">Add Exhibition</a>
+        <a href="/" class="btn">Home</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Duration</th>
+            <th>Curator ID</th>
+            <th>Theme</th>
+            <th>Total artworks</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="exhibition : ${exhibitions}">
+            <td th:text="${exhibition.exhibitionID}"></td>
+            <td th:text="${exhibition.exhibitionTitle}"></td>
+            <td th:text="${exhibition.startDate}"></td>
+            <td th:text="${exhibition.endDate}"></td>
+            <td th:text="${exhibition.durationDays}"></td>
+            <td th:text="${exhibition.curatorID}"></td>
+            <td th:text="${exhibition.exhibitionTheme}"></td>
+            <td th:text="${exhibition.totalAssignedArtworks}"></td>
+            <td>
+                <div class="actions">
+                    <a th:href="@{/exhibition/edit/{id}(id=${exhibition.exhibitionID})}" class="btn">Edit</a>
+
+                    <form th:action="@{/exhibition/delete}" method="post">
+                        <input type="hidden" name="exhibitionID" th:value="${exhibition.exhibitionID}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
